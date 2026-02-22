@@ -5,14 +5,14 @@ import { calendarRoutes } from "./presentation/http/routes/calendar.routes";
 import { googleAuthRoutes } from "./presentation/http/routes/google-auth.routes";
 import { gmailRoutes } from "./presentation/http/routes/gmail.routes";
 import { driveRoutes } from "./presentation/http/routes/drive.routes";
-
-
-  import { getDriveClient } from "./lib/google-drive.lib";
+import { fileSalesRoutes } from "./presentation/http/routes/file-sales.routes";
 
 async function bootstrap() {
   const app = Fastify({ logger: true });
 
   await app.register(fileRoutes);
+  await app.register(fileSalesRoutes);
+  
   await app.register(calendarRoutes);
 
   await app.register(googleAuthRoutes);

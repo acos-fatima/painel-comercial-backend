@@ -5,7 +5,7 @@ const envSchema = z
   .object({
     PORT: z.coerce.number().default(3333),
     FILES_BASE_PATH: z.string().min(1).default("./storage"),
-
+    FILES_BASE_PATH2:z.string().min(1).default("./storage"),
     ENABLE_GOOGLE: z.coerce.boolean().default(false),
 
     // ===== CALENDAR =====
@@ -84,6 +84,7 @@ if (!parsed.success) {
 export const env = {
   port: parsed.data.PORT,
   filesBasePath: parsed.data.FILES_BASE_PATH,
+  filesBasePath2: parsed.data.FILES_BASE_PATH2,
   enableGoogle: parsed.data.ENABLE_GOOGLE,
 
   googleCalendarId: parsed.data.GOOGLE_CALENDAR_ID,
