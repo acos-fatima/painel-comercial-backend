@@ -21,6 +21,7 @@ const envSchema = z
 
     DRIVE_METAS_FOLDER_ID: z.string().optional(),
     DRIVE_FOTOS_FOLDER_ID: z.string().optional(),
+    DRIVE_AVISOS_FOLDER_ID: z.string().optional(),
 
     // ===== OAUTH (GMAIL) =====
     GOOGLE_CLIENT_ID: z.string().optional(),
@@ -95,6 +96,7 @@ export const env = {
   driveCredentialsPath: parsed.data.GOOGLE_APPLICATION_CREDENTIALS_DRIVE,
   driveMetasFolderId: parsed.data.DRIVE_METAS_FOLDER_ID,
   driveFotosFolderId: parsed.data.DRIVE_FOTOS_FOLDER_ID,
+  driveAvisosFolderId: parsed.data.DRIVE_AVISOS_FOLDER_ID,
 
   googleClientId: parsed.data.GOOGLE_CLIENT_ID,
   googleClientSecret: parsed.data.GOOGLE_CLIENT_SECRET,

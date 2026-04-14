@@ -8,6 +8,7 @@ import { makeReadfilesSalesDashboardController } from "../controllers/read-file-
 
 export async function fileSalesRoutes(app: FastifyInstance) {
   const fileReader = new NodeFileSalesReaderAdapter();
+
   const businessDays = new BrBusinessDaysService(); 
   const useCase = new ReadSalesDashboardFromTxtUseCase(fileReader, businessDays);
   

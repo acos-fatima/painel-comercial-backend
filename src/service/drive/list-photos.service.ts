@@ -10,7 +10,9 @@ export async function listDrivePhotos(params?: { limit?: number; pageToken?: str
   const limit = Math.min(params?.limit ?? 20, 100);
 
   const res = await drive.files.list({
-    q: `'${env.driveFotosFolderId}' in parents and trashed=false`,
+    q: `'${env.driveFotosFolderId}' in parents 
+        and trashed=false 
+        and (mimeType contains 'image/' or mimeType contains 'video/')`,
     orderBy: "modifiedTime desc",
     pageSize: limit,
     pageToken: params?.pageToken,
@@ -20,20 +22,23 @@ export async function listDrivePhotos(params?: { limit?: number; pageToken?: str
     includeItemsFromAllDrives: true,
   });
 
-  const files = (res.data.files ?? [])
-    .filter((f) => (f.mimeType ?? "").startsWith(IMAGE_PREFIX))
-    .map((f) => ({
+  const files = (res.data.files ?? []).map((f) => {
+    const mimeType = f.mimeType ?? "";
+    const isVideo = mimeType.startsWith("video/");
+    const isImage = mimeType.startsWith("image/");
+
+    return {
       id: f.id!,
       name: f.name ?? null,
-      mimeType: f.mimeType ?? null,
+      mimeType,
+      type: isVideo ? "video" : isImage ? "image" : "unknown",
       modifiedTime: f.modifiedTime ?? null,
       createdTime: f.createdTime ?? null,
       size: f.size ? Number(f.size) : null,
       thumbnailLink: f.thumbnailLink ?? null,
-
-      // ✅ URL do SEU backend para o front renderizar
       contentUrl: `/drive/photos/${f.id}/content`,
-    }));
+    };
+  });
 
   return {
     nextPageToken: res.data.nextPageToken ?? null,

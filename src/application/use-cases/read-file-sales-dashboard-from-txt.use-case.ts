@@ -40,7 +40,7 @@ export class ReadSalesDashboardFromTxtUseCase {
 
   async execute(input: ReadSalesDashboardInput): Promise<ReadSalesDashboardOutput> {
     const referenceDate = input.referenceDate ?? new Date();
-
+    
     const content = await this.fileReader.readText(input.path);
     const { metaGeral, vendidoGeral, vendedoresBase } = this.parseTxt(content);
 
@@ -50,10 +50,12 @@ export class ReadSalesDashboardFromTxtUseCase {
 
     const ritmoGeral = this.calcRitmo(vendidoGeral, diasUteisPassados, diasUteisDoMes);
 
-    const vendedores: SalesDashboardVendedor[] = vendedoresBase.map((v) => ({
-      ...v,
-      ritmo: this.calcRitmo(v.tonelagemFaturada, diasUteisPassados, diasUteisDoMes),
-    }));
+    const vendedores: SalesDashboardVendedor[] = vendedoresBase
+      .map((v) => ({
+        ...v,
+        ritmo: this.calcRitmo(v.tonelagemFaturada, diasUteisPassados, diasUteisDoMes),
+      }))
+      .sort((a, b) => b.tonelagemFaturada - a.tonelagemFaturada);
 
     return {
       metaGeral,

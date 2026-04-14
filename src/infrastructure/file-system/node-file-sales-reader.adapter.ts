@@ -5,18 +5,18 @@ import { env } from "../config/env";
 
 export class NodeFileSalesReaderAdapter implements FileReaderPort {
   async readText(fileName: string): Promise<string> {
-    const basePath = path.resolve(process.cwd(), env.filesBasePath2);
-    const fullPath = path.join(basePath, fileName);
-    if (!fullPath.startsWith(basePath)) {
-      throw new Error("Invalid file path");
-    }
+  const basePath = env.filesBasePath2; // \\192.168.20.240\crm
+  
+  // Monta o path manualmente, sem usar path.join
+  const fullPath = `${basePath}\\${fileName}`;
 
-    try {
-      await fs.access(fullPath);
-    } catch {
-      throw new Error(`File not found: ${fullPath}`);
-    }
-    
-    return fs.readFile(fullPath, "utf-8");
+  console.log("fullPath-------------------");
+  console.log(fullPath);
+
+  try {
+    return await fs.readFile(fullPath, "utf-8");
+  } catch (err: any) {
+    throw new Error(`File not found: ${fullPath}`);
   }
+}
 }
